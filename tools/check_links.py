@@ -13,6 +13,13 @@ checked as its own tree when run with --root lite):
   by any INDEX.md, README.md, or any other file's link
 - Duplicate concepts: the same top-level heading used by more than one
   page under knowledge/staging/
+- Stale staging: pages under knowledge/staging/ (except INDEX.md) still
+  `status: unverified` whose frontmatter `date` is older than
+  STALE_STAGING_DAYS days. A warning, never a failure: unverified is a
+  valid state, but a page rotting in quarantine should be visible so it
+  gets promoted or discarded deliberately.
+- Staging frontmatter: pages under knowledge/staging/ (except INDEX.md)
+  missing the `source` or `date` frontmatter field. A warning.
 
 Exit 1 on broken links (the hard failure). Other findings are warnings
 and exit 0. Run: python3 tools/check_links.py [--root .]
@@ -21,7 +28,12 @@ import argparse
 import re
 import sys
 from collections import defaultdict
+from datetime import date
 from pathlib import Path
+
+# A staging page still `status: unverified` this many days after its
+# frontmatter date is reported as stale. Tune to your review cadence.
+STALE_STAGING_DAYS = 90
 
 SKIP_DIRS = {".git", "__pycache__", ".obsidian", "node_modules", "lite"}
 WIKILINK_RE = re.compile(r"\[\[([^\]|#]+)(?:[|#][^\]]*)?\]\]")
@@ -40,6 +52,21 @@ def strip_code(text: str) -> str:
     text = re.sub(r"```.*?```", "", text, flags=re.S)
     text = re.sub(r"`[^`]*`", "", text)
     return text
+
+
+def parse_frontmatter(text: str) -> dict:
+    """Minimal YAML frontmatter read: top-level `key: value` pairs only."""
+    fields = {}
+    if not text.startswith("---"):
+        return fields
+    end = text.find("\n---", 3)
+    if end == -1:
+        return fields
+    for line in text[3:end].splitlines():
+        if ":" in line and not line.startswith((" ", "\t", "-")):
+            key, _, value = line.partition(":")
+            fields[key.strip().lower()] = value.strip().strip('"').strip("'")
+    return fields
 
 
 def has_title_heading(text: str) -> bool:
@@ -71,6 +98,7 @@ def main(argv=None) -> int:
 
     broken, missing_title, referenced = [], [], set()
     staging_headings = defaultdict(list)
+    stale_staging, staging_frontmatter = [], []
 
     for path in files:
         rel = str(path.relative_to(root))
@@ -86,6 +114,21 @@ def main(argv=None) -> int:
                 if line.startswith("# "):
                     staging_headings[line[2:].strip().lower()].append(rel)
                     break
+            if path.name != "INDEX.md":
+                fm = parse_frontmatter(raw)
+                missing = [f for f in ("source", "date") if not fm.get(f)]
+                if missing:
+                    staging_frontmatter.append(f"{rel}: missing frontmatter: {', '.join(missing)}")
+                filed = None
+                if fm.get("date"):
+                    try:
+                        filed = date.fromisoformat(fm["date"][:10])
+                    except ValueError:
+                        filed = None
+                if filed and fm.get("status", "").lower() == "unverified":
+                    age = (date.today() - filed).days
+                    if age > STALE_STAGING_DAYS:
+                        stale_staging.append(f"{rel}: {age} days old, still unverified (filed {fm['date']})")
 
         for target in WIKILINK_RE.findall(text):
             t = target.strip()
@@ -133,13 +176,18 @@ def main(argv=None) -> int:
     print(f"Broken links: {len(broken)}")
     for item in broken:
         print(f"  BROKEN {item}")
-    print(f"Warnings: missing title heading: {len(missing_title)}; orphans: {len(orphans)}; duplicate staging concepts: {len(duplicates)}")
+    print(f"Warnings: missing title heading: {len(missing_title)}; orphans: {len(orphans)}; duplicate staging concepts: {len(duplicates)}; stale staging: {len(stale_staging)}; staging frontmatter: {len(staging_frontmatter)}")
     for item in missing_title:
         print(f"  NO-TITLE {item}")
     for item in orphans:
         print(f"  ORPHAN {item}")
     for heading, pages in sorted(duplicates.items()):
         print(f"  DUPLICATE '{heading}': {', '.join(pages)}")
+    print(f"Stale staging (unverified, older than {STALE_STAGING_DAYS} days): {len(stale_staging)}")
+    for item in stale_staging:
+        print(f"  STALE {item}")
+    for item in staging_frontmatter:
+        print(f"  FRONTMATTER {item}")
 
     return 1 if broken else 0
 

@@ -1,8 +1,11 @@
 ---
+title: "[Concept name]"
 source: ""
+source_type: concept
 date: YYYY-MM-DD
 status: unverified
 extracted_by: ""
+tags: []
 ---
 
 # [Concept name]

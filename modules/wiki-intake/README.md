@@ -35,16 +35,32 @@ The hard rule: **the agent never writes compiled material directly into
 `core/`, `people/`, `groups/`, or `registers/`.** If you catch it doing
 so, that is a rule violation, not a shortcut.
 
+Bookkeeping that keeps the quarantine honest, all of it plain files:
+
+- **Ingest register** (`registers/ingest-register.csv`): one row per raw
+  source with its compile state (`filed`, `compiled-staged`,
+  `promoted`, `discarded`). `/wiki-compile` scans the register and only
+  compiles `filed` sources, so a rerun is a provable no-op and raw
+  files are never edited to track state.
+- **Staging index** (`knowledge/staging/INDEX.md`): one row per staging
+  page, updated by `/wiki-compile` and by the promotion gate on every
+  run. It indexes staging only; canonical indexes are untouched.
+- **Staleness warning:** `tools/check_links.py` flags staging pages
+  still unverified 90 days after their frontmatter date, so quarantined
+  drafts get promoted or discarded deliberately instead of rotting.
+
 ## Layout
 
 ```
 knowledge/
   raw/        # .gitkeep ships empty; file sources here, unedited
-  staging/    # .gitkeep ships empty; agent drafts live here until gated
+  staging/    # agent drafts live here until gated; INDEX.md is its index
 modules/wiki-intake/
   WIKI_INTAKE.md              # the /ingest and /wiki-compile protocol
   templates/staging-page.md   # draft page with unverified frontmatter
   templates/concept-page.md   # concept page with a Backlinks section
+registers/
+  ingest-register.csv         # compile state for every raw source
 ```
 
 Adopting this module is optional. Delete the folder and the `knowledge/`
