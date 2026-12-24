@@ -28,3 +28,11 @@ jobs:
 
       - name: Facts freshness, 60-day rule (HR-006)
         run: python3 tools/check_facts_freshness.py registers/FACTS.md
+
+      - name: Link and graph lint (HR-008)
+        run: python3 tools/check_links.py
+
+      - name: Search smoke test (FTS5 index + one query)
+        run: |
+          python3 tools/search_memory.py --rebuild --limit 3 "memory"
+          test -f .hard-memory-search.db
