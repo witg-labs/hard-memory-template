@@ -2,6 +2,13 @@
 
 All notable changes to the Hard Memory Template. Versions are pinned with git tags.
 
+## [1.3.0] - 2026-12-23
+
+- Evidence levels for memory: new module `modules/evidence-levels/` defines a four-level scale for stored facts (L0 Unverified, L1 Stated, L2 Corroborated, L3 Verified), with promotion rules, demotion on conflict, and the rule that conflicts are shown, not smoothed. The level travels with the fact as (level, source, date).
+- Convention wired into the templates: `core/MEMORY.md` guidance, `people/PERSON_TEMPLATE.md`, and `registers/FACTS.md` (new Level column, with a worked example row). The wiki-intake promotion checklist now names the level a promoted fact enters at: L1 minimum, L3 only with a primary source.
+- `tools/check_facts_freshness.py` warns (never fails) when a FACTS row carries no source or no evidence level.
+- README: short Trust Stack section naming the three gates (skill intake quarantine, quarantined raw-to-wiki pipeline, verification gates under version-pinned rules) and pointing to the full write-up in the Little Brother repo.
+
 ## [1.2.0] - 2026-12-23
 
 - Compile-state register: `registers/ingest-register.csv` tracks every raw source (`source_file`, `filed_date`, `source_type`, `staging_page`, `status`, `promoted_to`, `notes`). `/ingest` adds a row, `/wiki-compile` compiles only `status: filed` rows and sets them `compiled-staged`, and promotion updates the row. Compile state lives in the register, never in the raw file, so a `/wiki-compile` rerun is a provable no-op.

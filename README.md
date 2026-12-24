@@ -16,7 +16,7 @@ Chat history is not memory. Hard Memory is a set of plain markdown files that ho
 | `rules/` | The hard rules: a generalized standing rule set with stable IDs and an index, covering memory, evidence, verification, authority, and delegation. Adopt as is, then add your own domain rules under it. |
 | `people/` and `groups/` | One page per person or group that matters, with an index. Facts and relationships, stated by you, never guessed. |
 | `registers/` | Structured tables (CSV) for anything you will look up twice: assets, inventory, contacts, content, accounts. Recall becomes a lookup, not a re-audit. |
-| `modules/` | Optional rule packs you adopt or delete: workflow gates for delegated work, evidence standards for research, and wiki intake (a quarantined raw-to-wiki pipeline: `knowledge/raw/` to `knowledge/staging/` to a human gate to canonical files). |
+| `modules/` | Optional rule packs you adopt or delete: workflow gates for delegated work, evidence standards for research, evidence levels for stored facts (L0 to L3), and wiki intake (a quarantined raw-to-wiki pipeline: `knowledge/raw/` to `knowledge/staging/` to a human gate to canonical files). |
 | `knowledge/` | Where the wiki-intake module works: `raw/` holds unedited sources, `staging/` holds unverified agent drafts. Nothing here is canonical until it passes the promotion gate. |
 | `tools/` | The enforcement scripts: a facts-freshness checker, a forbidden-pattern gate, a trigger-file version stamper, a branch verification script, a zero-dependency FTS5 search (`search_memory.py`), and a link/orphan lint (`check_links.py`), each mapped to the hard rule it enforces. |
 | `lite/` | The Lite edition: the same core files, rules, and registers, set up to run from a single Google Drive folder. No GitHub, no Git, no scripts; the gates are done by hand. |
@@ -46,6 +46,17 @@ Search and browsing stay boring on purpose: a zero-dependency SQLite
 FTS5 script (`tools/search_memory.py`), plain Markdown links checked by
 `tools/check_links.py`, and optional read-only graph viewing in Obsidian
 (see `ADAPTERS.md`). No vector database, no cloud memory API, no lock-in.
+
+## The Trust Stack
+
+Three gates, working as one system, are what make the trust layer
+enforceable instead of aspirational: a skill intake quarantine for
+anything external entering the system, the quarantined raw-to-wiki
+pipeline above, and verification gates under version-pinned rules
+(freshness, forbidden patterns, link lint, search smoke test, and
+origin read-back before a merge counts). The full write-up, with what
+each gate refuses, lives in the Little Brother repo as
+[TRUST_STACK.md](https://github.com/witg-labs/little-brother/blob/main/TRUST_STACK.md).
 
 ## The five rules that make it work
 

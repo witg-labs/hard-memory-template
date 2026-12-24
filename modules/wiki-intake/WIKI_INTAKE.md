@@ -91,6 +91,10 @@ A fact may leave staging only when every box is true:
       `people/`, a group fact to `groups/`, a durable fact to `core/`.
 - [ ] The staging page is updated to `status: promoted` with the
       destination named, or deleted.
+- [ ] The promoted fact carries an evidence level (see
+      `modules/evidence-levels/`) in the destination file: L1 at
+      minimum, because the owner approved it here; L3 only when this
+      gate checked it against a primary source or record.
 - [ ] The source's row in `registers/ingest-register.csv` is updated
       to `status: promoted` (or `discarded`) with the destination in
       `promoted_to`, and its row in `knowledge/staging/INDEX.md` is

@@ -42,3 +42,4 @@ Answer these questions in plain language. Your answers become the first draft of
 - Create one page per person and group named above.
 - Create one register per repeat lookup.
 - Pin your rules as version 1.0 (a git tag works) so future changes are deliberate.
+- Grade the first facts with evidence levels (see `modules/evidence-levels/`): what you stated in the interview enters at L1, and nothing enters higher until it is checked.

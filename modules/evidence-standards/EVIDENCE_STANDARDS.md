@@ -8,6 +8,10 @@ For any work where being wrong matters: research, reporting, analysis, records.
 - **Secondary:** a compilation, index, or summary of primary material. Useful for finding primary sources. Never the final citation.
 - **Tradition:** what is said, remembered, or repeated. Recorded as tradition, labeled as such, never upgraded to fact by repetition.
 
+## Related
+
+Once a researched fact is stored in memory, it carries an evidence level from `modules/evidence-levels/`: the level records how much checking stands behind the stored fact, and drops when a conflict appears.
+
 ## Rules
 
 1. A claim is only as strong as its best source. State the grade when you state the claim.
