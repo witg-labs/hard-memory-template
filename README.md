@@ -16,12 +16,36 @@ Chat history is not memory. Hard Memory is a set of plain markdown files that ho
 | `rules/` | The hard rules: a generalized standing rule set with stable IDs and an index, covering memory, evidence, verification, authority, and delegation. Adopt as is, then add your own domain rules under it. |
 | `people/` and `groups/` | One page per person or group that matters, with an index. Facts and relationships, stated by you, never guessed. |
 | `registers/` | Structured tables (CSV) for anything you will look up twice: assets, inventory, contacts, content, accounts. Recall becomes a lookup, not a re-audit. |
-| `modules/` | Optional rule packs you adopt or delete: workflow gates for delegated work, and evidence standards for research. |
-| `tools/` | The enforcement scripts: a facts-freshness checker, a forbidden-pattern gate, a trigger-file version stamper, and a branch verification script, each mapped to the hard rule it enforces. |
+| `modules/` | Optional rule packs you adopt or delete: workflow gates for delegated work, evidence standards for research, and wiki intake (a quarantined raw-to-wiki pipeline: `knowledge/raw/` to `knowledge/staging/` to a human gate to canonical files). |
+| `knowledge/` | Where the wiki-intake module works: `raw/` holds unedited sources, `staging/` holds unverified agent drafts. Nothing here is canonical until it passes the promotion gate. |
+| `tools/` | The enforcement scripts: a facts-freshness checker, a forbidden-pattern gate, a trigger-file version stamper, a branch verification script, a zero-dependency FTS5 search (`search_memory.py`), and a link/orphan lint (`check_links.py`), each mapped to the hard rule it enforces. |
 | `lite/` | The Lite edition: the same core files, rules, and registers, set up to run from a single Google Drive folder. No GitHub, no Git, no scripts; the gates are done by hand. |
 | `USE_CASE.md` | A real use case, scrubbed of names and private details: how this system runs two long projects at once, and how to map it to your own work. |
 | `SETUP.md` | The interview. Answer the questions and your core files are drafted. |
 | `ADAPTERS.md` | How to point different AI tools at these files: Muse, ChatGPT, Gemini, coding agents, or no AI at all. |
+
+## Why this is different: the trust layer
+
+Anyone can auto-compile 500 Markdown notes in an afternoon. Without
+guardrails, those wikis quietly turn into noise: one bad extraction gets
+treated as truth and cited by ten future pages. Hard Memory is the trust
+layer around the notes:
+
+- **Version-pinned rules.** Standing rules live in one place and are
+  pinned to version tags, so behavior changes deliberately, never by drift.
+- **Freshness checks.** Actionable facts carry a source and a date, and a
+  gate flags them when they go stale.
+- **Human-approved separation.** Raw sources, agent drafts, and stated
+  facts live in different places. Compiled material is quarantined in
+  staging (see `modules/wiki-intake/`) until a human gate promotes only
+  verified, source-cited facts into the canonical files.
+- **Verification gates.** Forbidden-pattern, freshness, link, and branch
+  checks run in CI, so "done" is checked, not claimed.
+
+Search and browsing stay boring on purpose: a zero-dependency SQLite
+FTS5 script (`tools/search_memory.py`), plain Markdown links checked by
+`tools/check_links.py`, and optional read-only graph viewing in Obsidian
+(see `ADAPTERS.md`). No vector database, no cloud memory API, no lock-in.
 
 ## The five rules that make it work
 
