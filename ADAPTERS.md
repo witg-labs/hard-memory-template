@@ -22,6 +22,20 @@ Most coding agents already read a rules file at the repo root (`AGENTS.md`, `.cu
 
 Any local model with file access, or a retrieval setup pointed at the folder, works the same way. The files are small on purpose: the core set loads whole into modest context windows.
 
+## Obsidian (optional viewer)
+
+The canonical format stays plain Markdown and CSV, so the Git and
+Google Drive (`lite/`) editions work everywhere with no extra tooling.
+If you want the graph view, open this folder directly in
+[Obsidian](https://obsidian.md) as a vault and use it as a **read-only
+viewer**: browse the graph, follow `[[backlinks]]`, and search visually.
+No Obsidian plugins are required, and nothing about the system depends
+on Obsidian. Keep editing in your normal tools, and do not commit the
+`.obsidian/` settings folder (it is gitignored). To publish a public
+subset, point [Quartz](https://quartz.jzhao.xyz) at a copy containing
+only the files you intend to make public; never publish your filled-in
+private copy whole.
+
 ## No AI at all
 
 The system still works as a personal knowledge base. The core files are a briefing document about your work, the people pages are a contact book with context, and the registers are plain spreadsheets. People ran versions of this in notebooks for centuries. The AI just makes it effortless to keep current.
