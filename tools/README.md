@@ -13,4 +13,14 @@ The enforcement scripts. The hard rules in `rules/` state what must be true; the
 
 ## Running the gates in CI
 
-`.github/workflows/validate.yml` runs the forbidden-pattern gate (self-test first, then a full scan), the facts-freshness check, the link lint, and a search smoke test (build the FTS5 index, run one query) on every push and pull request. The scripts have no dependencies beyond Python 3 and, for `verify_branch.sh`, git and bash.
+`.github/workflows/validate.yml` runs the forbidden-pattern gate (self-test first, then a full scan) and the facts-freshness check on every push and pull request. Add the two v1.1 gates by pasting these steps into that workflow (updating a workflow file needs a token with the `workflow` scope, which is why they ship as a snippet rather than a silent edit):
+
+```yaml
+      - name: Link and graph lint (HR-008)
+        run: python3 tools/check_links.py
+
+      - name: Search smoke test (FTS5 index + one query)
+        run: |
+          python3 tools/search_memory.py --rebuild --limit 3 "memory"
+          test -f .hard-memory-search.db
+``` The scripts have no dependencies beyond Python 3 and, for `verify_branch.sh`, git and bash.

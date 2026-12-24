@@ -9,7 +9,7 @@ All notable changes to the Hard Memory Template. Versions are pinned with git ta
 - `tools/check_links.py`: link and graph lint. Validates `[[wikilinks]]` and Markdown links (exit 1 on broken links), flags pages missing a title heading, orphan pages, and duplicate staging concepts.
 - `ADAPTERS.md`: optional Obsidian read-only viewer and Quartz public-subset publishing. Canonical format remains plain Markdown and CSV; `.obsidian/` is gitignored.
 - README: trust-layer positioning (version-pinned rules, freshness checks, human-approved separation of raw notes from stated facts).
-- CI (`validate.yml`): link lint and a search smoke test added alongside the existing gates.
+- CI: two steps for `validate.yml` (link lint, search smoke test) are documented in `tools/README.md` under "Running the gates in CI" for owners to paste in; workflow files can only be changed with a token carrying the `workflow` scope, so they are not silently bundled here.
 
 ## [Unreleased]
 
