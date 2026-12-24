@@ -1,8 +1,11 @@
 ---
+title: "[Source title]"
 source: knowledge/raw/YYYY-MM-DD-short-title.ext
+source_type: article
 date: YYYY-MM-DD
 status: unverified
 extracted_by: ""
+tags: []
 ---
 
 # [Source title]

@@ -1,0 +1,2 @@
+source_file,filed_date,source_type,staging_page,status,promoted_to,notes
+knowledge/raw/2026-01-01-example-article.md,2026-01-01,article,knowledge/staging/2026-01-01-example-article.md,filed,,Example row: /ingest adds one row per raw source; delete this row when you file your first source

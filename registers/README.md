@@ -18,3 +18,7 @@ A register is a structured table for anything you will look up twice. Recall bec
 ## Template columns
 
 See `register-template.csv`. Adapt the columns to the subject; keep `id` and `status` whatever you build.
+
+## Shipped registers
+
+- `ingest-register.csv`: compile state for the wiki-intake module, one row per raw source in `knowledge/raw/` (`source_file`, `filed_date`, `source_type`, `staging_page`, `status`, `promoted_to`, `notes`). See `modules/wiki-intake/WIKI_INTAKE.md`.

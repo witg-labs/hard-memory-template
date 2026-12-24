@@ -2,6 +2,13 @@
 
 All notable changes to the Hard Memory Template. Versions are pinned with git tags.
 
+## [1.2.0] - 2026-12-23
+
+- Compile-state register: `registers/ingest-register.csv` tracks every raw source (`source_file`, `filed_date`, `source_type`, `staging_page`, `status`, `promoted_to`, `notes`). `/ingest` adds a row, `/wiki-compile` compiles only `status: filed` rows and sets them `compiled-staged`, and promotion updates the row. Compile state lives in the register, never in the raw file, so a `/wiki-compile` rerun is a provable no-op.
+- Staging master index: `knowledge/staging/INDEX.md` indexes every quarantined staging page; `/wiki-compile` and the promotion gate update it on every run. Canonical indexes are unchanged.
+- Stale staging warning: `tools/check_links.py` now warns (never fails) on staging pages still `status: unverified` more than 90 days after their frontmatter `date`. The threshold is the `STALE_STAGING_DAYS` constant at the top of the script.
+- Richer staging frontmatter: the staging and concept templates now carry `title`, `source_type`, and `tags` alongside `source`, `date`, `status`, and `extracted_by`, and `check_links.py` warns on staging pages missing the required `source` or `date` field.
+
 ## [1.1.0] - 2026-12-23
 
 - Wiki intake module in `modules/wiki-intake/`: a quarantined raw-to-wiki pipeline. Raw sources file unedited in `knowledge/raw/`, agent drafts (`/ingest`, `/wiki-compile`) compile into `knowledge/staging/` only, and a human promotion gate moves only verified, source-cited facts into `registers/`, `people/`, `groups/`, or `core/`. Ships the protocol, staging and concept page templates with `[[backlinks]]`, and the empty `knowledge/` layout.
