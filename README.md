@@ -77,3 +77,10 @@ each gate refuses, lives in the Little Brother repo as
 ## License
 
 MIT. Use it, adapt it, build on it. A credit line back to Written In The Genome is appreciated, not required.
+
+
+## Citation and related works
+
+Hard Memory Template, by Jequan Davis, Written In The Genome. Archived on Zenodo. Cite all versions (concept DOI, always resolves to the latest): https://doi.org/10.5281/zenodo.25650343. The v1.3.1 deposit: https://doi.org/10.5281/zenodo.25650344.
+
+Related: Little Brother, the personal AI operating system these rules run inside: https://doi.org/10.5281/zenodo.25650335.
